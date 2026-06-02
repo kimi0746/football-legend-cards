@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Rajdhani', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .card-border-common {
+    @apply border-2 border-gray-500 shadow-lg;
+  }
+  
+  .card-border-rare {
+    @apply border-2 border-blue-500 shadow-lg shadow-blue-500/30;
+  }
+  
+  .card-border-epic {
+    @apply border-2 border-purple-500 shadow-lg shadow-purple-500/30;
+  }
+  
+  .card-border-legendary {
+    @apply border-2 border-amber-400 shadow-lg shadow-amber-400/50 animate-glow;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-gold to-gold-dark text-primary-dark font-orbitron font-bold rounded-lg 
+           transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-gold/50 
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-light to-primary text-white font-orbitron font-semibold 
+           rounded-lg transform transition-all duration-300 hover:scale-105 hover:shadow-lg 
+           active:scale-95;
+  }
+  
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl;
+  }
+  
+  .stat-bar {
+    @apply h-2 bg-primary-dark rounded-full overflow-hidden;
+  }
+  
+  .stat-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent;
+  }
+  
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f4cf67;
+}
